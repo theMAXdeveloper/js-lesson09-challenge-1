@@ -17,12 +17,14 @@ const body = document.querySelector("body");
 addGuestButton.addEventListener("click", function () {
     addToList();
     clearInput();
+    updateGuestCount();
 });
 
 body.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
         addToList();
         clearInput();
+        updateGuestCount();
     };
 });
 
@@ -37,6 +39,17 @@ const addToList = function () {
         let listItem = document.createElement("li");
         listItem.innerText = guest;
         guestList.append(listItem);
+    };
+};
+
+const updateGuestCount = function () {
+    const guests = guestList.querySelectorAll(".guest-list li");
+    guestCount.innerText = guests.length;
+    if (guests.length === 8) {
+        addGuestButton.classList.add("hide");
+        guestInput.classList.add("hide");
+        guestInputLabel.classList.add("hide");
+        guestFull.classList.remove("hide");
     };
 };
 
