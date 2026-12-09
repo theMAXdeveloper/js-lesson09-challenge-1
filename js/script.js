@@ -10,8 +10,10 @@ const guestList = document.querySelector(".guest-list");
 const guestCount = document.querySelector(".attendance");
 // alert when guest list is full (not yet visible)
 const guestFull = document.querySelector(".alert");
-// select whole document
-const body = document.querySelector("body");
+// assign dishes button
+const assignButton = document.querySelector(".assign");
+// assigned items UL
+const assignedItems = document.querySelector(".assigned-items");
 
 
 addGuestButton.addEventListener("click", function () {
@@ -20,7 +22,7 @@ addGuestButton.addEventListener("click", function () {
     updateGuestCount();
 });
 
-body.addEventListener("keydown", function (e) {
+document.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
         addToList();
         clearInput();
@@ -43,8 +45,9 @@ const addToList = function () {
 };
 
 const updateGuestCount = function () {
-    const guests = guestList.querySelectorAll(".guest-list li");
+    const guests = document.querySelectorAll(".guest-list li");
     guestCount.innerText = guests.length;
+
     if (guests.length === 8) {
         addGuestButton.classList.add("hide");
         guestInput.classList.add("hide");
@@ -52,5 +55,28 @@ const updateGuestCount = function () {
         guestFull.classList.remove("hide");
     };
 };
+
+const assignItems = function () {
+    const potLuckItems = ["assorted juices", "coconut water", "water", "assorted fruit", "potato chips", "musubi", "rice", "galbi short ribs", "thai curry", "fried rice", "pad thai", "lau lau"];
+    
+    const allGuests = document.querySelectorAll(".guest-list li");
+
+    for (let guest of allGuests) {
+        let randomPotluckIndex = Math.floor(Math.random() * potLuckItems.length);
+        let randomPotluckItem = potLuckItems[randomPotluckIndex];
+
+        let listItem = document.createElement("li");
+        listItem.innerText = `${guest.innerText} is bringing ${randomPotluckItem}.`;
+
+        assignedItems.append(listItem);
+
+        potLuckItems.splice(randomPotluckIndex, 1);
+    };
+};
+
+assignButton.addEventListener("click", function () {
+    assignItems();
+    assignButton.disabled = true;
+});
 
 
