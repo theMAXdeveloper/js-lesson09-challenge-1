@@ -10,3 +10,34 @@ const guestList = document.querySelector(".guest-list");
 const guestCount = document.querySelector(".attendance");
 // alert when guest list is full (not yet visible)
 const guestFull = document.querySelector(".alert");
+// select whole document
+const body = document.querySelector("body");
+
+
+addGuestButton.addEventListener("click", function () {
+    addToList();
+    clearInput();
+});
+
+body.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        addToList();
+        clearInput();
+    };
+});
+
+const clearInput = function () {
+    guestInput.value = "";
+};
+
+const addToList = function () {
+    const guest = guestInput.value;
+    // console.log(guest);
+    if (guest !== "") {
+        let listItem = document.createElement("li");
+        listItem.innerText = guest;
+        guestList.append(listItem);
+    };
+};
+
+
